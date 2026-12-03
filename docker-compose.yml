@@ -1,0 +1,14 @@
+services:
+  quran-to-action-gate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: quran_to_action_gate
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - LEDGER_PATH=/app/data/proof_ledger.jsonl
+      - RULES_PATH=/app/data/compiled_rules.json
+    restart: unless-stopped
